@@ -1,8 +1,8 @@
 {
-  "name": "max-power-business",
+  "name": "mundo-gambito",
   "version": "1.0.0",
   "private": true,
-  "description": "Landing page de Max Power Business — gestion de negocio para pymes.",
+  "description": "Landing page de Mundo Gambito — pedagogía de ajedrez para escuelas rurales.",
   "scripts": {
     "dev": "npx --yes serve public --listen 3000"
   }

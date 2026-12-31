@@ -14,6 +14,7 @@
   var errorNote = document.getElementById('errorNote');
   var submitBtn = form.querySelector('.signup-submit');
   var planField = document.getElementById('plan');
+  var submitLabel = submitBtn.textContent;
 
   function showError(msg) {
     errorNote.textContent = msg;
@@ -25,7 +26,7 @@
     errorNote.classList.remove('visible');
   }
 
-  // Los botones "Quiero este plan" dejan registrado qué plan miraba el visitante.
+  // Los botones "Quiero esta modalidad" dejan registrado qué modalidad miraba el visitante.
   Array.prototype.forEach.call(document.querySelectorAll('[data-plan]'), function (btn) {
     btn.addEventListener('click', function () {
       if (planField) planField.value = btn.getAttribute('data-plan');
@@ -46,6 +47,11 @@
       body: new FormData(form),
       headers: { Accept: 'application/json' }
     })
+      .catch(function () {
+        // fetch sólo falla así cuando no hay conexión: el mensaje del navegador
+        // viene en inglés y no le sirve al visitante.
+        throw new Error('No pudimos conectarnos. Revisá tu conexión a internet.');
+      })
       .then(function (res) {
         if (res.ok) {
           successEmail.textContent = email;
@@ -54,7 +60,7 @@
           successBox.scrollIntoView({ behavior: 'smooth', block: 'center' });
           return;
         }
-        return res.json().then(function (data) {
+        return res.json().catch(function () { return null; }).then(function (data) {
           var detalle = data && data.errors && data.errors.length
             ? data.errors.map(function (x) { return x.message; }).join(' ')
             : 'No pudimos registrar tus datos.';
@@ -66,7 +72,7 @@
       })
       .finally(function () {
         submitBtn.disabled = false;
-        submitBtn.textContent = 'Sumarme a la prueba';
+        submitBtn.textContent = submitLabel;
       });
   });
 })();
